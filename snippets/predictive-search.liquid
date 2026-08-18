@@ -1,0 +1,76 @@
+<div class="predictive-search" data-predictive-search role="search" aria-label="{{ 'general.search.title' | t | default: 'Search' }}">
+  <div class="predictive-search__overlay" data-predictive-search-close></div>
+
+  <div class="predictive-search__inner">
+    <div class="predictive-search__input-wrapper">
+      <label for="predictive-search-input" class="visually-hidden">{{ 'general.search.placeholder' | t | default: 'Search' }}</label>
+      <input
+        type="search"
+        id="predictive-search-input"
+        class="predictive-search__input"
+        placeholder="{{ 'general.search.placeholder' | t | default: 'Search products, collections, articles...' }}"
+        autocomplete="off"
+        autocorrect="off"
+        autocapitalize="off"
+        spellcheck="false"
+        data-predictive-search-input
+      >
+      <button type="button" class="predictive-search__clear" data-predictive-search-clear hidden aria-label="{{ 'general.search.clear' | t | default: 'Clear search' }}">
+        {% render 'icon', icon: 'close' %}
+      </button>
+    </div>
+
+    <div class="predictive-search__results" data-predictive-search-results hidden>
+      <div class="predictive-search__section" data-predictive-search-products>
+        <h3 class="predictive-search__heading">{{ 'general.search.products' | t | default: 'Products' }}</h3>
+        <ul class="predictive-search__list" data-predictive-search-products-list></ul>
+      </div>
+
+      <div class="predictive-search__section" data-predictive-search-collections>
+        <h3 class="predictive-search__heading">{{ 'general.search.collections' | t | default: 'Collections' }}</h3>
+        <ul class="predictive-search__list" data-predictive-search-collections-list></ul>
+      </div>
+
+      <div class="predictive-search__section" data-predictive-search-articles>
+        <h3 class="predictive-search__heading">{{ 'general.search.articles' | t | default: 'Articles' }}</h3>
+        <ul class="predictive-search__list" data-predictive-search-articles-list></ul>
+      </div>
+    </div>
+
+    <div class="predictive-search__no-results" data-predictive-search-no-results hidden>
+      <p>{{ 'general.search.no_results' | t | default: 'No results found' }}</p>
+    </div>
+
+    <div class="predictive-search__loading" data-predictive-search-loading hidden>
+      <div class="predictive-search__spinner"></div>
+    </div>
+  </div>
+</div>
+
+<template id="predictive-search-product-template">
+  <li class="predictive-search__item">
+    <a href="" class="predictive-search__item-link" data-predictive-item-link>
+      <div class="predictive-search__item-image" data-predictive-item-image></div>
+      <div class="predictive-search__item-content">
+        <p class="predictive-search__item-title" data-predictive-item-title></p>
+        <p class="predictive-search__item-price" data-predictive-item-price></p>
+      </div>
+    </a>
+  </li>
+</template>
+
+<template id="predictive-search-collection-template">
+  <li class="predictive-search__item">
+    <a href="" class="predictive-search__item-link" data-predictive-item-link>
+      <span class="predictive-search__item-title" data-predictive-item-title></span>
+    </a>
+  </li>
+</template>
+
+<template id="predictive-search-article-template">
+  <li class="predictive-search__item">
+    <a href="" class="predictive-search__item-link" data-predictive-item-link>
+      <span class="predictive-search__item-title" data-predictive-item-title></span>
+    </a>
+  </li>
+</template>

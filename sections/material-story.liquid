@@ -1,0 +1,88 @@
+<section class="material-story">
+  <div class="page-width">
+    <div class="material-story__header text-center">
+      {%- if section.settings.main_heading != blank -%}
+        <h2 class="material-story__heading">{{ section.settings.main_heading }}</h2>
+      {%- endif -%}
+      {%- if section.settings.subtitle != blank -%}
+        <p class="material-story__subtitle">{{ section.settings.subtitle }}</p>
+      {%- endif -%}
+    </div>
+    
+    <div class="material-story__grid">
+      {%- for block in section.blocks -%}
+        <div class="material-story__item text-center" {{ block.shopify_attributes }}>
+          <div class="material-story__icon-wrapper">
+            {%- if block.settings.image != blank -%}
+              {{ block.settings.image | image_url: width: 200 | image_tag: class: 'material-story__icon' }}
+            {%- else -%}
+              {{ 'product-1' | placeholder_svg_tag: 'material-story__placeholder' }}
+            {%- endif -%}
+          </div>
+          {%- if block.settings.title != blank -%}
+            <h3 class="material-story__item-title">{{ block.settings.title }}</h3>
+          {%- endif -%}
+          {%- if block.settings.text != blank -%}
+            <div class="material-story__item-text">{{ block.settings.text }}</div>
+          {%- endif -%}
+        </div>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Material Story",
+  "settings": [
+    {
+      "type": "text",
+      "id": "main_heading",
+      "label": "Main Heading",
+      "default": "Quality Materials"
+    },
+    {
+      "type": "text",
+      "id": "subtitle",
+      "label": "Subtitle",
+      "default": "Crafted with care and precision."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "feature",
+      "name": "Feature",
+      "limit": 3,
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Icon/Image"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Feature Title"
+        },
+        {
+          "type": "richtext",
+          "id": "text",
+          "label": "Text",
+          "default": "<p>Description of the material or feature.</p>"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Material Story",
+      "blocks": [
+        { "type": "feature" },
+        { "type": "feature" },
+        { "type": "feature" }
+      ]
+    }
+  ]
+}
+{% endschema %}

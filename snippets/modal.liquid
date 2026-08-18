@@ -1,0 +1,27 @@
+{% liquid
+  assign modal_id = id | default: 'modal'
+  assign modal_size = size | default: 'md'
+%}
+
+<div
+  id="{{ modal_id }}"
+  class="modal modal--{{ modal_size }}"
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby="{{ modal_id }}-title"
+  hidden
+>
+  <div class="modal__overlay" data-modal-close></div>
+  <div class="modal__container" role="document">
+    <div class="modal__header">
+      <h2 class="modal__title" id="{{ modal_id }}-title">{{ title }}</h2>
+      <button type="button" class="modal__close" data-modal-close aria-label="{{ 'accessibility.close' | t }}">
+        {% render 'icon', icon: 'close' %}
+      </button>
+    </div>
+    <div class="modal__body">
+      {{ content }}
+    </div>
+    <div class="modal__focus-trap" tabindex="0"></div>
+  </div>
+</div>

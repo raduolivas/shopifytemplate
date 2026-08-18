@@ -1,0 +1,34 @@
+<div class="trust-badges">
+  {% if blocks != blank %}
+    {% for block in blocks %}
+      <div class="trust-badges__item" {{ block.shopify_attributes }}>
+        {% if block.settings.icon != blank %}
+          {% render 'icon', icon: block.settings.icon %}
+        {% endif %}
+        {% if block.settings.heading != blank %}
+          <p class="trust-badges__heading">{{ block.settings.heading }}</p>
+        {% endif %}
+        {% if block.settings.text != blank %}
+          <p class="trust-badges__text">{{ block.settings.text }}</p>
+        {% endif %}
+      </div>
+    {% endfor %}
+  {% else %}
+    <div class="trust-badges__item">
+      {% render 'icon', icon: 'truck' %}
+      <p class="trust-badges__heading">{{ 'general.trust.shipping' | t | default: 'Tracked Shipping' }}</p>
+    </div>
+    <div class="trust-badges__item">
+      {% render 'icon', icon: 'return' %}
+      <p class="trust-badges__heading">{{ 'general.trust.returns' | t | default: 'Easy Returns' }}</p>
+    </div>
+    <div class="trust-badges__item">
+      {% render 'icon', icon: 'shield' %}
+      <p class="trust-badges__heading">{{ 'general.trust.secure' | t | default: 'Secure Checkout' }}</p>
+    </div>
+    <div class="trust-badges__item">
+      {% render 'icon', icon: 'leaf' %}
+      <p class="trust-badges__heading">{{ 'general.trust.quality' | t | default: 'Quality Materials' }}</p>
+    </div>
+  {% endif %}
+</div>

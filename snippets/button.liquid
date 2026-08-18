@@ -1,0 +1,34 @@
+{% liquid
+  assign btn_style = style | default: 'primary'
+  assign btn_size = size | default: 'md'
+  assign btn_type = type | default: 'button'
+  assign btn_label = label | default: ''
+  assign btn_url = url | default: ''
+  assign btn_class = class | default: ''
+  assign btn_icon = icon | default: ''
+  assign btn_full_width = full_width | default: false
+
+  assign classes = 'btn btn--' | append: btn_style | append: ' btn--' | append: btn_size
+  if btn_full_width
+    assign classes = classes | append: ' btn--full'
+  endif
+  if btn_class != blank
+    assign classes = classes | append: ' ' | append: btn_class
+  endif
+%}
+
+{% if btn_type == 'link' %}
+  <a href="{{ btn_url }}" class="{{ classes }}">
+    {% if btn_icon != blank %}
+      {% render 'icon', icon: btn_icon %}
+    {% endif %}
+    {{ btn_label }}
+  </a>
+{% else %}
+  <button type="{{ btn_type }}" class="{{ classes }}">
+    {% if btn_icon != blank %}
+      {% render 'icon', icon: btn_icon %}
+    {% endif %}
+    {{ btn_label }}
+  </button>
+{% endif %}

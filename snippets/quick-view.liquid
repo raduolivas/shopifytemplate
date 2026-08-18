@@ -1,0 +1,60 @@
+<div id="quick-view" class="quick-view" data-quick-view-container>
+  {% render 'modal', id: 'quick-view-modal', size: 'lg', title: '' %}
+</div>
+
+<template id="quick-view-template">
+  <div class="quick-view__content">
+    <div class="quick-view__media">
+      <div class="quick-view__image-wrapper">
+        <img
+          class="quick-view__image"
+          src=""
+          alt=""
+          data-quick-view-image
+          width="600"
+          height="750"
+        >
+      </div>
+    </div>
+    <div class="quick-view__details">
+      <h2 class="quick-view__title" data-quick-view-title></h2>
+      <div class="quick-view__price" data-quick-view-price></div>
+
+      <form method="post" action="/cart/add" class="quick-view__form" data-quick-view-form>
+        <div class="quick-view__variants" data-quick-view-variants></div>
+
+        <div class="quick-view__quantity">
+          <label for="quick-view-quantity" class="quick-view__quantity-label">{{ 'products.product.quantity' | t | default: 'Quantity' }}</label>
+          <div class="quick-view__quantity-selector">
+            <button type="button" class="quick-view__quantity-btn" data-quantity-minus aria-label="{{ 'products.product.decrease_quantity' | t | default: 'Decrease quantity' }}">
+              {% render 'icon', icon: 'minus' %}
+            </button>
+            <input
+              type="number"
+              id="quick-view-quantity"
+              name="quantity"
+              value="1"
+              min="1"
+              class="quick-view__quantity-input"
+              data-quantity-input
+            >
+            <button type="button" class="quick-view__quantity-btn" data-quantity-plus aria-label="{{ 'products.product.increase_quantity' | t | default: 'Increase quantity' }}">
+              {% render 'icon', icon: 'plus' %}
+            </button>
+          </div>
+        </div>
+
+        <input type="hidden" name="id" data-quick-view-variant-id>
+
+        <button type="submit" class="quick-view__submit btn btn--primary btn--full btn--lg" data-quick-view-submit>
+          {{ 'products.product.add_to_cart' | t | default: 'Add to cart' }}
+        </button>
+      </form>
+
+      <a href="" class="quick-view__full-link" data-quick-view-link>
+        {{ 'products.product.view_full_details' | t | default: 'View full details' }}
+        {% render 'icon', icon: 'arrow-right' %}
+      </a>
+    </div>
+  </div>
+</template>

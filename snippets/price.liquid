@@ -1,0 +1,33 @@
+{% liquid
+  assign current_variant = product.selected_or_first_available_variant
+  assign compare_at_price = current_variant.compare_at_price
+  assign price = current_variant.price
+  assign price_varies = false
+  if product.price_min != product.price_max
+    assign price_varies = true
+  endif
+  assign on_sale = false
+  if compare_at_price > price
+    assign on_sale = true
+  endif
+%}
+
+<div class="price{% if on_sale %} price--on-sale{% endif %}">
+  {% if price_varies %}
+    <span class="price__range">
+      <span class="price__current">{{ product.price_min | money_with_currency }}</span>
+      <span class="price__separator">–</span>
+      <span class="price__current">{{ product.price_max | money_with_currency }}</span>
+    </span>
+  {% else %}
+    <span class="price__current">{{ price | money_with_currency }}</span>
+  {% endif %}
+
+  {% if on_sale and price_varies == false %}
+    <span class="price__compare">
+      <s>{{ compare_at_price | money_with_currency }}</s>
+    </span>
+    {% assign sale_percent = compare_at_price | minus: price | times: 100.0 | divided_by: compare_at_price | round %}
+    <span class="price__badge price__badge--sale">-{{ sale_percent }}%</span>
+  {% endif %}
+</div>

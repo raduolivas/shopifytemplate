@@ -1,0 +1,16 @@
+{
+  "sections": {
+    "collection-hero": {
+      "type": "collection-hero",
+      "settings": {}
+    },
+    "main-collection": {
+      "type": "main-collection",
+      "settings": {}
+    }
+  },
+  "order": [
+    "collection-hero",
+    "main-collection"
+  ]
+}

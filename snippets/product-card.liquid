@@ -1,0 +1,105 @@
+{% liquid
+  assign current_variant = product.selected_or_first_available_variant
+  assign featured_image = product.featured_image
+  assign second_image = product.images[1]
+  assign on_sale = false
+  if current_variant.compare_at_price > current_variant.price
+    assign on_sale = true
+  endif
+%}
+
+<div class="product-card" data-product-id="{{ product.id }}" data-product-handle="{{ product.handle }}" data-quick-view>
+  <div class="product-card__media">
+    <a href="{{ product.url }}" class="product-card__link" aria-label="{{ product.title | escape }}">
+      {% if featured_image != blank %}
+        <img
+          srcset="
+            {{ featured_image | image_url: width: 165 }} 165w,
+            {{ featured_image | image_url: width: 360 }} 360w,
+            {{ featured_image | image_url: width: 535 }} 535w,
+            {{ featured_image | image_url: width: 750 }} 750w
+          "
+          src="{{ featured_image | image_url: width: 535 }}"
+          sizes="(min-width: 1200px) 25vw, (min-width: 750px) 33vw, 50vw"
+          alt="{{ featured_image.alt | default: product.title | escape }}"
+          loading="lazy"
+          width="{{ featured_image.width }}"
+          height="{{ featured_image.height }}"
+          class="product-card__image product-card__image--primary"
+        >
+      {% endif %}
+
+      {% if settings.show_secondary_image and second_image != blank %}
+        <img
+          srcset="
+            {{ second_image | image_url: width: 165 }} 165w,
+            {{ second_image | image_url: width: 360 }} 360w,
+            {{ second_image | image_url: width: 535 }} 535w,
+            {{ second_image | image_url: width: 750 }} 750w
+          "
+          src="{{ second_image | image_url: width: 535 }}"
+          sizes="(min-width: 1200px) 25vw, (min-width: 750px) 33vw, 50vw"
+          alt="{{ second_image.alt | default: product.title | escape }}"
+          loading="lazy"
+          width="{{ second_image.width }}"
+          height="{{ second_image.height }}"
+          class="product-card__image product-card__image--secondary"
+        >
+      {% endif %}
+    </a>
+
+    <div class="product-card__badges">
+      {% if on_sale %}
+        <span class="product-card__badge product-card__badge--sale">{{ 'products.product.on_sale' | t | default: 'Sale' }}</span>
+      {% endif %}
+      {% if product.tags contains 'new' %}
+        <span class="product-card__badge product-card__badge--new">{{ 'products.product.new' | t | default: 'New' }}</span>
+      {% endif %}
+      {% if product.tags contains 'bestseller' %}
+        <span class="product-card__badge product-card__badge--bestseller">{{ 'products.product.bestseller' | t | default: 'Bestseller' }}</span>
+      {% endif %}
+    </div>
+
+    {% if settings.show_wishlist %}
+      <div class="product-card__wishlist">
+        {% render 'wishlist-button', product: product %}
+      </div>
+    {% endif %}
+
+    {% if settings.show_quick_add %}
+      <div class="product-card__actions">
+        {% if product.variants.size == 1 %}
+          <form method="post" action="/cart/add">
+            <input type="hidden" name="id" value="{{ current_variant.id }}">
+            <input type="hidden" name="quantity" value="1">
+            <button type="submit" class="product-card__quick-add btn btn--primary btn--sm" aria-label="{{ 'products.product.add_to_cart' | t | default: 'Add to cart' }}">
+              {% render 'icon', icon: 'plus' %}
+              <span>{{ 'products.product.add_to_cart' | t | default: 'Add to cart' }}</span>
+            </button>
+          </form>
+        {% else %}
+          <button type="button" class="product-card__quick-add btn btn--primary btn--sm" data-quick-view-trigger data-product-handle="{{ product.handle }}" aria-label="{{ 'products.product.choose_options' | t | default: 'Choose options' }}">
+            {% render 'icon', icon: 'plus' %}
+            <span>{{ 'products.product.choose_options' | t | default: 'Choose options' }}</span>
+          </button>
+        {% endif %}
+      </div>
+    {% endif %}
+  </div>
+
+  <div class="product-card__info">
+    {% if settings.show_vendor and product.vendor != blank %}
+      <p class="product-card__vendor">{{ product.vendor }}</p>
+    {% endif %}
+
+    <h3 class="product-card__title">
+      <a href="{{ product.url }}">{{ product.title }}</a>
+    </h3>
+
+    {% render 'price', product: product %}
+
+    {% if settings.show_rating %}
+      {% render 'rating', product: product %}
+    {% endif %}
+  </div>
+</div>

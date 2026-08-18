@@ -1,0 +1,26 @@
+{% liquid
+  assign img = image
+  assign img_alt = alt | default: img.alt | escape
+  assign img_loading = loading | default: 'lazy'
+  assign img_class = class | default: ''
+  assign img_widths = widths | default: '165,360,535,750,1000,1500'
+  assign img_sizes = sizes | default: '(min-width: 1200px) 25vw, (min-width: 750px) 33vw, 50vw'
+%}
+
+{% if img != blank %}
+  {% assign width_array = img_widths | split: ',' %}
+  <img
+    srcset="
+      {%- for w in width_array -%}
+        {{ img | image_url: width: w }} {{ w }}w{% unless forloop.last %},{% endunless %}
+      {%- endfor -%}
+    "
+    src="{{ img | image_url: width: 750 }}"
+    sizes="{{ img_sizes }}"
+    alt="{{ img_alt }}"
+    loading="{{ img_loading }}"
+    width="{{ img.width }}"
+    height="{{ img.height }}"
+    {% if img_class != blank %}class="{{ img_class }}"{% endif %}
+  >
+{% endif %}

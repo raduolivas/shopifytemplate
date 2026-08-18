@@ -1,0 +1,184 @@
+<section class="main-product" data-section-id="{{ section.id }}">
+  <div class="product-layout">
+    <div class="product-media-gallery">
+      {% for media in product.media %}
+        <div class="product-media-item" data-media-id="{{ media.id }}">
+          {% case media.media_type %}
+            {% when 'image' %}
+              {{ media | image_url: width: 1024 | image_tag: loading: 'lazy' }}
+            {% when 'external_video' %}
+              {{ media | external_video_tag }}
+            {% when 'video' %}
+              {{ media | video_tag: controls: true }}
+            {% when 'model' %}
+              {{ media | model_viewer_tag }}
+          {% endcase %}
+        </div>
+      {% endfor %}
+    </div>
+
+    <div class="product-info">
+      {%- form 'product', product, id: 'product-form', class: 'form' -%}
+        <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}">
+        
+        {%- for block in section.blocks -%}
+          {%- case block.type -%}
+            {%- when '@app' -%}
+              {% render block %}
+            {%- when 'text' -%}
+              <p class="product-text" {{ block.shopify_attributes }}>{{ block.settings.text }}</p>
+            {%- when 'title' -%}
+              <h1 class="product-title" {{ block.shopify_attributes }}>{{ product.title | escape }}</h1>
+            {%- when 'price' -%}
+              <div class="product-price" id="price-{{ section.id }}" {{ block.shopify_attributes }}>
+                <span class="price-item">{{ product.price | money }}</span>
+                {%- if product.compare_at_price > product.price -%}
+                  <s class="price-item--regular">{{ product.compare_at_price | money }}</s>
+                {%- endif -%}
+              </div>
+            {%- when 'description' -%}
+              {%- if product.description != blank -%}
+                <div class="product-description rte" {{ block.shopify_attributes }}>
+                  {{ product.description }}
+                </div>
+              {%- endif -%}
+            {%- when 'variant_picker' -%}
+              {%- unless product.has_only_default_variant -%}
+                <div class="product-variant-picker" {{ block.shopify_attributes }}>
+                  {%- for option in product.options_with_values -%}
+                    <div class="product-option">
+                      <label>{{ option.name }}</label>
+                      <select name="options[{{ option.name | escape }}]">
+                        {%- for value in option.values -%}
+                          <option value="{{ value | escape }}" {% if option.selected_value == value %}selected="selected"{% endif %}>
+                            {{ value }}
+                          </option>
+                        {%- endfor -%}
+                      </select>
+                    </div>
+                  {%- endfor -%}
+                </div>
+              {%- endunless -%}
+            {%- when 'buy_buttons' -%}
+              <div class="product-buy-buttons" {{ block.shopify_attributes }}>
+                <div class="product-quantity">
+                  <label for="Quantity-{{ section.id }}">Quantity</label>
+                  <input type="number" id="Quantity-{{ section.id }}" name="quantity" value="1" min="1">
+                </div>
+                <button type="submit" name="add" class="add-to-cart-button" {% if product.selected_or_first_available_variant.available == false %}disabled{% endif %}>
+                  {%- if product.selected_or_first_available_variant.available -%}
+                    Add to cart
+                  {%- else -%}
+                    Sold out
+                  {%- endif -%}
+                </button>
+                {%- if block.settings.show_dynamic_checkout -%}
+                  {{ form | payment_button }}
+                {%- endif -%}
+              </div>
+              <div class="sticky-add-to-cart">
+                 <button type="submit" name="add" class="sticky-add-button" {% if product.selected_or_first_available_variant.available == false %}disabled{% endif %}>Add to cart</button>
+              </div>
+            {%- when 'collapsible_tab' -%}
+              <details class="product-accordion" {{ block.shopify_attributes }}>
+                <summary>{{ block.settings.heading | default: block.settings.page.title }}</summary>
+                <div class="product-accordion-content">
+                  {{ block.settings.content }}
+                  {{ block.settings.page.content }}
+                </div>
+              </details>
+            {%- when 'rating' -%}
+              {%- if product.metafields.reviews.rating.value != blank -%}
+                <div class="product-rating" {{ block.shopify_attributes }}>
+                  {{ product.metafields.reviews.rating.value }} / {{ product.metafields.reviews.rating.value.scale_max }}
+                </div>
+              {%- endif -%}
+          {%- endcase -%}
+        {%- endfor -%}
+      {%- endform -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Product Information",
+  "blocks": [
+    {
+      "type": "@app"
+    },
+    {
+      "type": "text",
+      "name": "Text",
+      "settings": [
+        {
+          "type": "text",
+          "id": "text",
+          "default": "Text block",
+          "label": "Text"
+        }
+      ]
+    },
+    {
+      "type": "title",
+      "name": "Title",
+      "limit": 1
+    },
+    {
+      "type": "price",
+      "name": "Price",
+      "limit": 1
+    },
+    {
+      "type": "description",
+      "name": "Description",
+      "limit": 1
+    },
+    {
+      "type": "variant_picker",
+      "name": "Variant Picker",
+      "limit": 1
+    },
+    {
+      "type": "buy_buttons",
+      "name": "Buy Buttons",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "checkbox",
+          "id": "show_dynamic_checkout",
+          "default": true,
+          "label": "Show dynamic checkout buttons"
+        }
+      ]
+    },
+    {
+      "type": "collapsible_tab",
+      "name": "Collapsible Tab",
+      "settings": [
+        {
+          "type": "text",
+          "id": "heading",
+          "default": "Collapsible row",
+          "label": "Heading"
+        },
+        {
+          "type": "richtext",
+          "id": "content",
+          "label": "Row content"
+        },
+        {
+          "type": "page",
+          "id": "page",
+          "label": "Row content from page"
+        }
+      ]
+    },
+    {
+      "type": "rating",
+      "name": "Product Rating",
+      "limit": 1
+    }
+  ]
+}
+{% endschema %}

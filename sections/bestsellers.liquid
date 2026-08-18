@@ -1,0 +1,64 @@
+<section class="bestsellers">
+  <div class="page-width">
+    <div class="bestsellers__header">
+      {%- if section.settings.heading != blank -%}
+        <h2 class="bestsellers__heading">{{ section.settings.heading }}</h2>
+      {%- endif -%}
+    </div>
+    
+    <div class="bestsellers__scroller">
+      <div class="bestsellers__grid">
+        {%- if section.settings.collection != blank -%}
+          {%- for product in section.settings.collection.products limit: section.settings.product_count -%}
+            <div class="bestsellers__item">
+              {% render 'product-card', product: product %}
+            </div>
+          {%- endfor -%}
+        {%- else -%}
+          {%- for i in (1..section.settings.product_count) -%}
+            <div class="bestsellers__item">
+              <div class="product-card-placeholder">
+                {{ 'product-' | append: i | placeholder_svg_tag }}
+                <p>Product Title</p>
+                <p>$19.99</p>
+              </div>
+            </div>
+          {%- endfor -%}
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Bestsellers",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Bestsellers"
+    },
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "Collection"
+    },
+    {
+      "type": "range",
+      "id": "product_count",
+      "min": 2,
+      "max": 10,
+      "step": 1,
+      "label": "Product Count",
+      "default": 4
+    }
+  ],
+  "presets": [
+    {
+      "name": "Bestsellers"
+    }
+  ]
+}
+{% endschema %}

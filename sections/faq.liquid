@@ -1,0 +1,99 @@
+<div class="faq-section padding-top padding-bottom">
+  <div class="container container--narrow">
+    {%- if section.settings.heading != blank -%}
+      <h2 class="heading-large text-center">{{ section.settings.heading | escape }}</h2>
+    {%- endif -%}
+
+    <div class="faq-accordion">
+      {%- for block in section.blocks -%}
+        <details class="accordion-item" {{ block.shopify_attributes }}>
+          <summary class="accordion-header">
+            <h3 class="heading-small">{{ block.settings.question | escape }}</h3>
+            <span class="accordion-icon">+</span>
+          </summary>
+          <div class="accordion-content rte">
+            {{ block.settings.answer }}
+          </div>
+        </details>
+      {%- endfor -%}
+    </div>
+  </div>
+</div>
+
+<style>
+  .faq-accordion details {
+    border-bottom: 1px solid var(--color-border);
+    padding: 1.5rem 0;
+  }
+  .accordion-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+    list-style: none;
+  }
+  .accordion-header::-webkit-details-marker {
+    display: none;
+  }
+  .accordion-icon {
+    font-size: 1.5rem;
+    transition: transform 0.3s ease;
+  }
+  details[open] .accordion-icon {
+    transform: rotate(45deg);
+  }
+  .accordion-content {
+    margin-top: 1rem;
+    padding-right: 2rem;
+  }
+</style>
+
+{% schema %}
+{
+  "name": "FAQ",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "default": "Frequently Asked Questions",
+      "label": "Heading"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "question",
+      "name": "Question",
+      "settings": [
+        {
+          "type": "text",
+          "id": "question",
+          "default": "Question text goes here",
+          "label": "Question"
+        },
+        {
+          "type": "richtext",
+          "id": "answer",
+          "default": "<p>Provide the answer to the question here.</p>",
+          "label": "Answer"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "FAQ",
+      "blocks": [
+        {
+          "type": "question"
+        },
+        {
+          "type": "question"
+        },
+        {
+          "type": "question"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

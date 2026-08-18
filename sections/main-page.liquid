@@ -1,0 +1,15 @@
+<section class="main-page">
+  <div class="page-width">
+    <h1 class="page-title">{{ page.title | escape }}</h1>
+    <div class="page-content rte">
+      {{ page.content }}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Page",
+  "settings": []
+}
+{% endschema %}

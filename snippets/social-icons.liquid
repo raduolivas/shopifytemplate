@@ -1,0 +1,37 @@
+<div class="social-icons">
+  {% if settings.social_instagram != blank %}
+    <a href="{{ settings.social_instagram }}" class="social-icons__link" target="_blank" rel="noopener" aria-label="Instagram">
+      {% render 'icon', icon: 'instagram' %}
+    </a>
+  {% endif %}
+
+  {% if settings.social_facebook != blank %}
+    <a href="{{ settings.social_facebook }}" class="social-icons__link" target="_blank" rel="noopener" aria-label="Facebook">
+      {% render 'icon', icon: 'facebook' %}
+    </a>
+  {% endif %}
+
+  {% if settings.social_pinterest != blank %}
+    <a href="{{ settings.social_pinterest }}" class="social-icons__link" target="_blank" rel="noopener" aria-label="Pinterest">
+      {% render 'icon', icon: 'pinterest' %}
+    </a>
+  {% endif %}
+
+  {% if settings.social_tiktok != blank %}
+    <a href="{{ settings.social_tiktok }}" class="social-icons__link" target="_blank" rel="noopener" aria-label="TikTok">
+      {% render 'icon', icon: 'tiktok' %}
+    </a>
+  {% endif %}
+
+  {% if settings.social_youtube != blank %}
+    <a href="{{ settings.social_youtube }}" class="social-icons__link" target="_blank" rel="noopener" aria-label="YouTube">
+      {% render 'icon', icon: 'youtube' %}
+    </a>
+  {% endif %}
+
+  {% if settings.social_twitter != blank %}
+    <a href="{{ settings.social_twitter }}" class="social-icons__link" target="_blank" rel="noopener" aria-label="X (Twitter)">
+      {% render 'icon', icon: 'twitter' %}
+    </a>
+  {% endif %}
+</div>

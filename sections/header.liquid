@@ -1,0 +1,126 @@
+{%- assign main_menu = linklists[section.settings.menu] -%}
+<header class="header {% if section.settings.sticky_header %}header--sticky{% endif %} {% if section.settings.transparent_homepage and template == 'index' %}header--transparent{% endif %}" style="background-color: {{ section.settings.header_bg }}; color: {{ section.settings.header_text }};">
+  <div class="header__inner container">
+    <div class="header__mobile-toggle">
+      <button type="button" class="header__menu-button" aria-controls="MobileMenu" aria-expanded="false">
+        <span class="visually-hidden">Menu</span>
+        <svg aria-hidden="true" focusable="false" role="presentation" class="icon icon-hamburger" viewBox="0 0 20 20"><path d="M1 3h18v2H1V3zm0 7h18v2H1v-2zm0 7h18v2H1v-2z" fill="currentColor"/></svg>
+      </button>
+    </div>
+
+    <div class="header__logo">
+      <a href="/" class="header__logo-link">
+        {%- if section.settings.logo != blank -%}
+          {%- assign image_size = section.settings.logo_max_width | append: 'x' -%}
+          <img src="{{ section.settings.logo | img_url: image_size }}" alt="{{ shop.name }}" class="header__logo-image">
+        {%- else -%}
+          <span class="header__logo-text">{{ shop.name }}</span>
+        {%- endif -%}
+      </a>
+    </div>
+
+    <nav class="header__nav desktop-only" role="navigation">
+      <ul class="header__menu">
+        {%- for link in main_menu.links -%}
+          {%- assign is_mega_menu = false -%}
+          {%- if link.links != blank -%}
+            {%- for child_link in link.links -%}
+              {%- if child_link.links != blank -%}
+                {%- assign is_mega_menu = true -%}
+              {%- endif -%}
+            {%- endfor -%}
+          {%- endif -%}
+
+          <li class="header__menu-item {% if link.links != blank %}header__menu-item--has-dropdown{% endif %} {% if is_mega_menu %}header__menu-item--mega{% endif %}">
+            <a href="{{ link.url }}" class="header__menu-link">{{ link.title }}</a>
+            {%- if link.links != blank -%}
+              <div class="header__dropdown {% if is_mega_menu %}header__mega-menu{% endif %}">
+                <ul class="header__dropdown-menu">
+                  {%- for child_link in link.links -%}
+                    <li class="header__dropdown-item">
+                      <a href="{{ child_link.url }}" class="header__dropdown-link">{{ child_link.title }}</a>
+                      {%- if child_link.links != blank -%}
+                        <ul class="header__sub-dropdown-menu">
+                          {%- for grandchild_link in child_link.links -%}
+                            <li><a href="{{ grandchild_link.url }}">{{ grandchild_link.title }}</a></li>
+                          {%- endfor -%}
+                        </ul>
+                      {%- endif -%}
+                    </li>
+                  {%- endfor -%}
+                </ul>
+              </div>
+            {%- endif -%}
+          </li>
+        {%- endfor -%}
+      </ul>
+    </nav>
+
+    <div class="header__icons">
+      <a href="/search" class="header__icon header__icon--search" aria-label="Search">
+        <svg aria-hidden="true" focusable="false" role="presentation" class="icon icon-search" viewBox="0 0 20 20"><path d="M18.87 17.46l-4.22-4.22a7.52 7.52 0 10-1.41 1.41l4.22 4.22a1 1 0 101.41-1.41zM8.5 14a5.5 5.5 0 110-11 5.5 5.5 0 010 11z" fill="currentColor"/></svg>
+      </a>
+      {%- if shop.customer_accounts_enabled -%}
+        <a href="/account" class="header__icon header__icon--account" aria-label="Account">
+          <svg aria-hidden="true" focusable="false" role="presentation" class="icon icon-login" viewBox="0 0 20 20"><path d="M10 11a5 5 0 100-10 5 5 0 000 10zm0-8a3 3 0 110 6 3 3 0 010-6zm7 16a1 1 0 00-1-1 7 7 0 10-12 0 1 1 0 00-1 1v1h14v-1zm-12 0a5 5 0 0110 0H5z" fill="currentColor"/></svg>
+        </a>
+      {%- endif -%}
+      <a href="/cart" class="header__icon header__icon--cart" aria-label="Cart">
+        <svg aria-hidden="true" focusable="false" role="presentation" class="icon icon-cart" viewBox="0 0 20 20"><path d="M4 4v2H0v12h20V6h-4V4a4 4 0 00-8 0zm6 0a2 2 0 014 0v2h-4V4zM2 8h2v2a1 1 0 002 0V8h8v2a1 1 0 002 0V8h2v8H2V8z" fill="currentColor"/></svg>
+      </a>
+    </div>
+  </div>
+</header>
+
+{% schema %}
+{
+  "name": "Header",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "logo",
+      "label": "Logo image"
+    },
+    {
+      "type": "range",
+      "id": "logo_max_width",
+      "min": 50,
+      "max": 250,
+      "step": 10,
+      "unit": "px",
+      "label": "Logo max width",
+      "default": 100
+    },
+    {
+      "type": "link_list",
+      "id": "menu",
+      "label": "Main menu",
+      "default": "main-menu"
+    },
+    {
+      "type": "checkbox",
+      "id": "sticky_header",
+      "label": "Enable sticky header",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "transparent_homepage",
+      "label": "Transparent header on homepage",
+      "default": false
+    },
+    {
+      "type": "color",
+      "id": "header_bg",
+      "label": "Background Color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "header_text",
+      "label": "Text Color",
+      "default": "#333333"
+    }
+  ]
+}
+{% endschema %}

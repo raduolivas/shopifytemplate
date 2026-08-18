@@ -1,0 +1,60 @@
+{%- if predictive_search.performed -%}
+  <div class="predictive-search-results">
+    {%- if predictive_search.resources.products.size > 0 -%}
+      <div class="predictive-search__group">
+        <h3 class="predictive-search__heading">Products</h3>
+        <ul class="predictive-search__list">
+          {%- for product in predictive_search.resources.products -%}
+            <li class="predictive-search__item">
+              <a href="{{ product.url }}" class="predictive-search__link">
+                {%- if product.featured_image != blank -%}
+                  <img src="{{ product.featured_image | img_url: '50x50', crop: 'center' }}" alt="{{ product.title }}" class="predictive-search__image">
+                {%- endif -%}
+                <div class="predictive-search__info">
+                  <span class="predictive-search__title">{{ product.title }}</span>
+                  <span class="predictive-search__price">{{ product.price | money }}</span>
+                </div>
+              </a>
+            </li>
+          {%- endfor -%}
+        </ul>
+      </div>
+    {%- endif -%}
+
+    {%- if predictive_search.resources.collections.size > 0 -%}
+      <div class="predictive-search__group">
+        <h3 class="predictive-search__heading">Collections</h3>
+        <ul class="predictive-search__list">
+          {%- for collection in predictive_search.resources.collections -%}
+            <li class="predictive-search__item">
+              <a href="{{ collection.url }}" class="predictive-search__link">
+                <span class="predictive-search__title">{{ collection.title }}</span>
+              </a>
+            </li>
+          {%- endfor -%}
+        </ul>
+      </div>
+    {%- endif -%}
+
+    {%- if predictive_search.resources.articles.size > 0 -%}
+      <div class="predictive-search__group">
+        <h3 class="predictive-search__heading">Articles</h3>
+        <ul class="predictive-search__list">
+          {%- for article in predictive_search.resources.articles -%}
+            <li class="predictive-search__item">
+              <a href="{{ article.url }}" class="predictive-search__link">
+                <span class="predictive-search__title">{{ article.title }}</span>
+              </a>
+            </li>
+          {%- endfor -%}
+        </ul>
+      </div>
+    {%- endif -%}
+
+    {%- if predictive_search.resources.products.size == 0 and predictive_search.resources.collections.size == 0 and predictive_search.resources.articles.size == 0 -%}
+      <div class="predictive-search__empty">
+        <p>No results found.</p>
+      </div>
+    {%- endif -%}
+  </div>
+{%- endif -%}

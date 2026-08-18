@@ -1,0 +1,20 @@
+<div class="template-404 padding-top padding-bottom text-center">
+  <div class="container container--narrow">
+    <p class="heading-large">
+      {{ 'templates.404.subtext' | t }}
+    </p>
+    <h1 class="heading-xlarge">
+      {{ 'templates.404.title' | t }}
+    </h1>
+    <a href="{{ routes.all_products_collection_url }}" class="button button--primary">
+      {{ 'general.continue_shopping' | t }}
+    </a>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "404",
+  "settings": []
+}
+{% endschema %}

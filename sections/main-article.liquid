@@ -1,0 +1,49 @@
+<article class="main-article">
+  {% if article.image %}
+    <div class="article-hero">
+      {{ article.image | image_url: width: 2048 | image_tag: loading: 'eager' }}
+    </div>
+  {% endif %}
+
+  <div class="page-width article-content-wrapper">
+    <header class="article-header">
+      <h1 class="article-title">{{ article.title | escape }}</h1>
+      <div class="article-meta">
+        {% if section.settings.show_date %}
+          <span class="article-date">{{ article.published_at | time_tag: format: 'date' }}</span>
+        {% endif %}
+        {% if section.settings.show_author %}
+          <span class="article-author">By {{ article.author }}</span>
+        {% endif %}
+      </div>
+    </header>
+
+    <div class="article-content rte">
+      {{ article.content }}
+    </div>
+    
+    <div class="article-footer">
+      <a href="{{ blog.url }}" class="back-to-blog">Back to {{ blog.title | escape }}</a>
+    </div>
+  </div>
+</article>
+
+{% schema %}
+{
+  "name": "Article",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "show_date",
+      "default": true,
+      "label": "Show date"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_author",
+      "default": true,
+      "label": "Show author"
+    }
+  ]
+}
+{% endschema %}

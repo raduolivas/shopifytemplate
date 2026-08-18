@@ -1,0 +1,77 @@
+{% paginate blog.articles by section.settings.articles_per_page %}
+<section class="main-blog">
+  <div class="page-width">
+    <h1 class="blog-title">{{ blog.title | escape }}</h1>
+    <div class="grid grid--2-col grid--3-col-desktop">
+      {% for article in blog.articles %}
+        <div class="grid__item">
+          <article class="article-card">
+            <a href="{{ article.url }}" class="article-card-link">
+              {% if article.image %}
+                <div class="article-card-image-wrapper">
+                  {{ article.image | image_url: width: 800 | image_tag: loading: 'lazy' }}
+                </div>
+              {% endif %}
+              <div class="article-card-info">
+                <h2 class="article-card-title">{{ article.title | escape }}</h2>
+                <div class="article-card-meta">
+                  {% if section.settings.show_date %}
+                    <span class="article-date">{{ article.published_at | time_tag: format: 'date' }}</span>
+                  {% endif %}
+                  {% if section.settings.show_author %}
+                    <span class="article-author">{{ article.author }}</span>
+                  {% endif %}
+                </div>
+                {% if article.excerpt.size > 0 or article.content.size > 0 %}
+                  <p class="article-card-excerpt">
+                    {% if article.excerpt.size > 0 %}
+                      {{ article.excerpt | strip_html | truncatewords: 30 }}
+                    {% else %}
+                      {{ article.content | strip_html | truncatewords: 30 }}
+                    {% endif %}
+                  </p>
+                {% endif %}
+              </div>
+            </a>
+          </article>
+        </div>
+      {% endfor %}
+    </div>
+
+    {% if paginate.pages > 1 %}
+      <div class="pagination">
+        {{ paginate | default_pagination }}
+      </div>
+    {% endif %}
+  </div>
+</section>
+{% endpaginate %}
+
+{% schema %}
+{
+  "name": "Blog",
+  "settings": [
+    {
+      "type": "range",
+      "id": "articles_per_page",
+      "min": 6,
+      "max": 24,
+      "step": 3,
+      "default": 9,
+      "label": "Articles per page"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_date",
+      "default": true,
+      "label": "Show date"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_author",
+      "default": false,
+      "label": "Show author"
+    }
+  ]
+}
+{% endschema %}

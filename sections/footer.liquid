@@ -1,0 +1,192 @@
+<footer class="footer" style="background-color: {{ section.settings.bg_color }}; color: {{ section.settings.text_color }};">
+  <div class="footer__inner container">
+    <div class="footer__blocks">
+      {%- for block in section.blocks -%}
+        <div class="footer__block footer__block--{{ block.type }}" {{ block.shopify_attributes }}>
+          {%- if block.settings.title != blank -%}
+            <h4 class="footer__block-title">{{ block.settings.title }}</h4>
+          {%- endif -%}
+
+          {%- case block.type -%}
+            {%- when 'menu' -%}
+              {%- assign footer_menu = linklists[block.settings.menu] -%}
+              {%- if footer_menu.links.size > 0 -%}
+                <ul class="footer__menu">
+                  {%- for link in footer_menu.links -%}
+                    <li><a href="{{ link.url }}">{{ link.title }}</a></li>
+                  {%- endfor -%}
+                </ul>
+              {%- endif -%}
+            {%- when 'text' -%}
+              <div class="footer__text">{{ block.settings.text }}</div>
+            {%- when 'newsletter' -%}
+              <div class="footer__newsletter">
+                {% form 'customer' %}
+                  <input type="hidden" name="contact[tags]" value="newsletter">
+                  <div class="newsletter-form">
+                    <input type="email" name="contact[email]" placeholder="Email address" required>
+                    <button type="submit" class="btn">Subscribe</button>
+                  </div>
+                {% endform %}
+              </div>
+            {%- when 'social' -%}
+              <ul class="footer__social">
+                {%- if settings.social_facebook_link != blank -%}
+                  <li><a href="{{ settings.social_facebook_link }}">Facebook</a></li>
+                {%- endif -%}
+                {%- if settings.social_instagram_link != blank -%}
+                  <li><a href="{{ settings.social_instagram_link }}">Instagram</a></li>
+                {%- endif -%}
+                {%- if settings.social_twitter_link != blank -%}
+                  <li><a href="{{ settings.social_twitter_link }}">Twitter</a></li>
+                {%- endif -%}
+              </ul>
+          {%- endcase -%}
+        </div>
+      {%- endfor -%}
+    </div>
+
+    <div class="footer__bottom">
+      <div class="footer__localization">
+        {%- if section.settings.enable_country_selector and localization.available_countries.size > 1 -%}
+          {% form 'localization' %}
+            <div class="localization-selector">
+              <select name="country_code">
+                {%- for country in localization.available_countries -%}
+                  <option value="{{ country.iso_code }}" {% if country.iso_code == localization.country.iso_code %}selected{% endif %}>
+                    {{ country.name }} ({{ country.currency.iso_code }} {{ country.currency.symbol }})
+                  </option>
+                {%- endfor -%}
+              </select>
+            </div>
+          {% endform %}
+        {%- endif -%}
+
+        {%- if section.settings.enable_language_selector and localization.available_languages.size > 1 -%}
+          {% form 'localization' %}
+            <div class="localization-selector">
+              <select name="language_code">
+                {%- for language in localization.available_languages -%}
+                  <option value="{{ language.iso_code }}" {% if language.iso_code == localization.language.iso_code %}selected{% endif %}>
+                    {{ language.endonym_name | capitalize }}
+                  </option>
+                {%- endfor -%}
+              </select>
+            </div>
+          {% endform %}
+        {%- endif -%}
+      </div>
+
+      <div class="footer__payment-icons">
+        {%- if section.settings.payment_enable -%}
+          <ul class="payment-icons">
+            {%- for type in shop.enabled_payment_types -%}
+              <li class="payment-icon">{{ type | payment_type_svg_tag: class: 'icon' }}</li>
+            {%- endfor -%}
+          </ul>
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+</footer>
+
+{% schema %}
+{
+  "name": "Footer",
+  "settings": [
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Background Color",
+      "default": "#f4f4f4"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text Color",
+      "default": "#333333"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_country_selector",
+      "label": "Enable country/region selector",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_language_selector",
+      "label": "Enable language selector",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "payment_enable",
+      "label": "Show payment icons",
+      "default": true
+    }
+  ],
+  "blocks": [
+    {
+      "type": "menu",
+      "name": "Menu",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Heading",
+          "default": "Quick links"
+        },
+        {
+          "type": "link_list",
+          "id": "menu",
+          "label": "Menu"
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "name": "Text",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Heading",
+          "default": "About us"
+        },
+        {
+          "type": "richtext",
+          "id": "text",
+          "label": "Text",
+          "default": "<p>Share store details, promotions, or brand content with your customers.</p>"
+        }
+      ]
+    },
+    {
+      "type": "newsletter",
+      "name": "Newsletter",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Heading",
+          "default": "Subscribe"
+        }
+      ]
+    },
+    {
+      "type": "social",
+      "name": "Social links",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Heading",
+          "default": "Follow us"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

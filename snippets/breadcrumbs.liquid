@@ -1,0 +1,86 @@
+{% liquid
+  assign t = template.name
+%}
+
+<nav aria-label="{{ 'accessibility.breadcrumbs' | t | default: 'Breadcrumbs' }}" class="breadcrumbs">
+  <ol class="breadcrumbs__list" itemscope itemtype="https://schema.org/BreadcrumbList">
+    <li class="breadcrumbs__item" itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+      <a href="{{ routes.root_url }}" itemprop="item" class="breadcrumbs__link">
+        <span itemprop="name">{{ 'general.breadcrumbs.home' | t | default: 'Home' }}</span>
+      </a>
+      <meta itemprop="position" content="1">
+    </li>
+
+    {% case t %}
+      {% when 'product' %}
+        {% if product.collections.size > 0 %}
+          {% assign col = product.collections.first %}
+          <li class="breadcrumbs__item" itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+            <a href="{{ col.url }}" itemprop="item" class="breadcrumbs__link">
+              <span itemprop="name">{{ col.title }}</span>
+            </a>
+            <meta itemprop="position" content="2">
+          </li>
+          <li class="breadcrumbs__item breadcrumbs__item--current" itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem" aria-current="page">
+            <span itemprop="name">{{ product.title }}</span>
+            <meta itemprop="item" content="{{ product.url | prepend: request.origin }}">
+            <meta itemprop="position" content="3">
+          </li>
+        {% else %}
+          <li class="breadcrumbs__item breadcrumbs__item--current" itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem" aria-current="page">
+            <span itemprop="name">{{ product.title }}</span>
+            <meta itemprop="item" content="{{ product.url | prepend: request.origin }}">
+            <meta itemprop="position" content="2">
+          </li>
+        {% endif %}
+
+      {% when 'collection' %}
+        <li class="breadcrumbs__item breadcrumbs__item--current" itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem" aria-current="page">
+          <span itemprop="name">{{ collection.title }}</span>
+          <meta itemprop="item" content="{{ collection.url | prepend: request.origin }}">
+          <meta itemprop="position" content="2">
+        </li>
+
+      {% when 'blog' %}
+        <li class="breadcrumbs__item breadcrumbs__item--current" itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem" aria-current="page">
+          <span itemprop="name">{{ blog.title }}</span>
+          <meta itemprop="item" content="{{ blog.url | prepend: request.origin }}">
+          <meta itemprop="position" content="2">
+        </li>
+
+      {% when 'article' %}
+        <li class="breadcrumbs__item" itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+          <a href="{{ blog.url }}" itemprop="item" class="breadcrumbs__link">
+            <span itemprop="name">{{ blog.title }}</span>
+          </a>
+          <meta itemprop="position" content="2">
+        </li>
+        <li class="breadcrumbs__item breadcrumbs__item--current" itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem" aria-current="page">
+          <span itemprop="name">{{ article.title }}</span>
+          <meta itemprop="item" content="{{ article.url | prepend: request.origin }}">
+          <meta itemprop="position" content="3">
+        </li>
+
+      {% when 'page' %}
+        <li class="breadcrumbs__item breadcrumbs__item--current" itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem" aria-current="page">
+          <span itemprop="name">{{ page.title }}</span>
+          <meta itemprop="item" content="{{ page.url | prepend: request.origin }}">
+          <meta itemprop="position" content="2">
+        </li>
+
+      {% when 'search' %}
+        <li class="breadcrumbs__item breadcrumbs__item--current" itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem" aria-current="page">
+          <span itemprop="name">{{ 'general.search.title' | t | default: 'Search' }}</span>
+          <meta itemprop="item" content="{{ routes.search_url | prepend: request.origin }}">
+          <meta itemprop="position" content="2">
+        </li>
+
+      {% when 'cart' %}
+        <li class="breadcrumbs__item breadcrumbs__item--current" itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem" aria-current="page">
+          <span itemprop="name">{{ 'cart.general.title' | t | default: 'Cart' }}</span>
+          <meta itemprop="item" content="{{ routes.cart_url | prepend: request.origin }}">
+          <meta itemprop="position" content="2">
+        </li>
+    {% endcase %}
+  </ol>
+</nav>

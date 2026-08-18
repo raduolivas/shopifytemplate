@@ -1,0 +1,49 @@
+{% if paginate.pages > 1 %}
+  <nav class="pagination" role="navigation" aria-label="{{ 'accessibility.pagination' | t | default: 'Pagination' }}">
+    <ul class="pagination__list">
+      <li class="pagination__item pagination__item--prev">
+        {% if paginate.previous %}
+          <a href="{{ paginate.previous.url }}" class="pagination__link" aria-label="{{ 'accessibility.previous_page' | t | default: 'Previous page' }}">
+            {% render 'icon', icon: 'chevron-left' %}
+            <span>{{ paginate.previous.title }}</span>
+          </a>
+        {% else %}
+          <span class="pagination__link pagination__link--disabled" aria-disabled="true">
+            {% render 'icon', icon: 'chevron-left' %}
+            <span>{{ 'general.pagination.previous' | t | default: 'Previous' }}</span>
+          </span>
+        {% endif %}
+      </li>
+
+      {% for part in paginate.parts %}
+        <li class="pagination__item">
+          {% if part.is_link %}
+            <a href="{{ part.url }}" class="pagination__link" aria-label="{{ 'general.pagination.page' | t: page: part.title | default: 'Page' | append: ' ' | append: part.title }}">
+              {{ part.title }}
+            </a>
+          {% elsif part.title == paginate.current_page %}
+            <span class="pagination__link pagination__link--current" aria-current="page">
+              {{ part.title }}
+            </span>
+          {% else %}
+            <span class="pagination__link pagination__link--gap">{{ part.title }}</span>
+          {% endif %}
+        </li>
+      {% endfor %}
+
+      <li class="pagination__item pagination__item--next">
+        {% if paginate.next %}
+          <a href="{{ paginate.next.url }}" class="pagination__link" aria-label="{{ 'accessibility.next_page' | t | default: 'Next page' }}">
+            <span>{{ paginate.next.title }}</span>
+            {% render 'icon', icon: 'chevron-right' %}
+          </a>
+        {% else %}
+          <span class="pagination__link pagination__link--disabled" aria-disabled="true">
+            <span>{{ 'general.pagination.next' | t | default: 'Next' }}</span>
+            {% render 'icon', icon: 'chevron-right' %}
+          </span>
+        {% endif %}
+      </li>
+    </ul>
+  </nav>
+{% endif %}

@@ -1,0 +1,21 @@
+{% liquid
+  assign product_id = product.id
+  assign product_handle = product.handle
+  assign product_title = product.title | escape
+%}
+
+<button
+  type="button"
+  class="wishlist-btn"
+  data-wishlist-toggle
+  data-product-id="{{ product_id }}"
+  data-product-handle="{{ product_handle }}"
+  aria-label="{{ 'products.wishlist.add' | t | default: 'Add to wishlist' }}: {{ product_title }}"
+>
+  <span class="wishlist-btn__icon wishlist-btn__icon--empty">
+    {% render 'icon', icon: 'wishlist' %}
+  </span>
+  <span class="wishlist-btn__icon wishlist-btn__icon--filled">
+    {% render 'icon', icon: 'wishlist-filled' %}
+  </span>
+</button>

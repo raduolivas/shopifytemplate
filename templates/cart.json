@@ -1,0 +1,16 @@
+{
+  "sections": {
+    "main-cart": {
+      "type": "main-cart",
+      "settings": {}
+    },
+    "featured-products": {
+      "type": "featured-products",
+      "settings": {}
+    }
+  },
+  "order": [
+    "main-cart",
+    "featured-products"
+  ]
+}

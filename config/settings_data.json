@@ -1,0 +1,32 @@
+{
+  "current": "Default",
+  "presets": {
+    "Default": {
+      "color_primary": "#2D3B2D",
+      "color_secondary": "#F4F1EB",
+      "color_accent": "#D4A373",
+      "color_text": "#333333",
+      "color_background": "#FFFFFF",
+      "color_border": "#E5E5E5",
+      "page_width": 1200,
+      "grid_gap": 20,
+      "buttons_radius": 0,
+      "buttons_border_thickness": 1,
+      "products_per_page": 12,
+      "show_vendor": true,
+      "show_rating": false,
+      "cart_type": "drawer",
+      "show_cart_note": true,
+      "animations_enabled": true,
+      "social_twitter_link": "",
+      "social_facebook_link": "",
+      "social_pinterest_link": "",
+      "social_instagram_link": "",
+      "social_tiktok_link": "",
+      "social_tumblr_link": "",
+      "social_snapchat_link": "",
+      "social_youtube_link": "",
+      "social_vimeo_link": ""
+    }
+  }
+}

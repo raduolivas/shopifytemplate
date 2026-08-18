@@ -1,0 +1,41 @@
+{
+  "sections": {
+    "hero": {
+      "type": "hero",
+      "settings": {}
+    },
+    "category-cards": {
+      "type": "category-cards",
+      "settings": {}
+    },
+    "featured-products": {
+      "type": "featured-products",
+      "settings": {}
+    },
+    "editorial-brand": {
+      "type": "editorial-brand",
+      "settings": {}
+    },
+    "material-story": {
+      "type": "material-story",
+      "settings": {}
+    },
+    "bestsellers": {
+      "type": "bestsellers",
+      "settings": {}
+    },
+    "newsletter": {
+      "type": "newsletter",
+      "settings": {}
+    }
+  },
+  "order": [
+    "hero",
+    "category-cards",
+    "featured-products",
+    "editorial-brand",
+    "material-story",
+    "bestsellers",
+    "newsletter"
+  ]
+}

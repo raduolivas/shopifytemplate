@@ -1,0 +1,37 @@
+<section class="related-products" data-url="{{ routes.product_recommendations_url }}?section_id={{ section.id }}&product_id={{ product.id }}&limit={{ section.settings.products_to_show }}">
+  {% if recommendations.performed and recommendations.products_count > 0 %}
+    <div class="page-width">
+      <h2 class="related-products-heading">{{ section.settings.heading | escape }}</h2>
+      <div class="grid grid--2-col grid--3-col-tablet grid--4-col-desktop">
+        {% for recommendation in recommendations.products %}
+          <div class="grid__item">
+            {% render 'product-card', product: recommendation %}
+          </div>
+        {% endfor %}
+      </div>
+    </div>
+  {% endif %}
+</section>
+
+{% schema %}
+{
+  "name": "Related products",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "default": "You may also like",
+      "label": "Heading"
+    },
+    {
+      "type": "range",
+      "id": "products_to_show",
+      "min": 2,
+      "max": 10,
+      "step": 1,
+      "default": 4,
+      "label": "Maximum products to show"
+    }
+  ]
+}
+{% endschema %}
