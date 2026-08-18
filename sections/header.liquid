@@ -12,7 +12,7 @@
       <a href="/" class="header__logo-link">
         {%- if section.settings.logo != blank -%}
           {%- assign image_size = section.settings.logo_max_width | append: 'x' -%}
-          <img src="{{ section.settings.logo | img_url: image_size }}" alt="{{ shop.name }}" class="header__logo-image">
+          <img src="{{ section.settings.logo | image_url: image_size }}" alt="{{ shop.name }}" width="{{ section.settings.logo.width }}" height="{{ section.settings.logo.height }}" class="header__logo-image">
         {%- else -%}
           <span class="header__logo-text">{{ shop.name }}</span>
         {%- endif -%}

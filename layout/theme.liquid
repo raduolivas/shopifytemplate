@@ -118,6 +118,12 @@
     {% section 'announcement-bar' %}
     {% section 'header' %}
 
+    {% unless template == 'index' or template == 'cart' %}
+      <div class="container">
+        {% render 'breadcrumbs' %}
+      </div>
+    {% endunless %}
+
     <main id="MainContent" class="content-for-layout focus-none" role="main" tabindex="-1">
       {{ content_for_layout }}
     </main>
@@ -125,9 +131,9 @@
     {% section 'footer' %}
 
     {% render 'cart-drawer' %}
-    {% render 'quick-view-modal' %}
-    {% render 'predictive-search-overlay' %}
-    {% render 'icons' %}
+  {% render 'quick-view' %}
+  {% render 'predictive-search' %}
+    {% render 'icon', icon: 'cart' %}
 
     <script type="application/ld+json">
       {

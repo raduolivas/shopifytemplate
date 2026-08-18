@@ -30,17 +30,12 @@
                 {% endform %}
               </div>
             {%- when 'social' -%}
-              <ul class="footer__social">
-                {%- if settings.social_facebook_link != blank -%}
-                  <li><a href="{{ settings.social_facebook_link }}">Facebook</a></li>
+              <div class="footer__social" {{ block.shopify_attributes }}>
+                {%- if block.settings.heading != blank -%}
+                  <h3 class="footer__heading">{{ block.settings.heading }}</h3>
                 {%- endif -%}
-                {%- if settings.social_instagram_link != blank -%}
-                  <li><a href="{{ settings.social_instagram_link }}">Instagram</a></li>
-                {%- endif -%}
-                {%- if settings.social_twitter_link != blank -%}
-                  <li><a href="{{ settings.social_twitter_link }}">Twitter</a></li>
-                {%- endif -%}
-              </ul>
+                {% render 'social-icons' %}
+              </div>
           {%- endcase -%}
         </div>
       {%- endfor -%}

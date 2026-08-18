@@ -19,7 +19,13 @@
       "results_with_count": {
         "one": "1 result found for \"{{ terms }}\"",
         "other": "{{ count }} results found for \"{{ terms }}\""
-      }
+      },
+      "title": "Search results",
+      "placeholder": "Search...",
+      "clear": "Clear search",
+      "products": "Products",
+      "collections": "Collections",
+      "articles": "Articles"
     },
     "pagination": {
       "previous": "Previous",
@@ -30,6 +36,46 @@
       "title": "404 Page Not Found",
       "subtext": "The page you requested does not exist.",
       "link": "Continue shopping"
+    },
+    "continue_shopping": "Continue shopping",
+    "breadcrumbs": {
+      "home": "Home"
+    },
+    "trust": {
+      "shipping": "Free shipping",
+      "returns": "Easy returns",
+      "secure": "Secure checkout",
+      "quality": "Top quality"
+    }
+  },
+  "accessibility": {
+    "error": "Error",
+    "close": "Close",
+    "breadcrumbs": "Breadcrumbs",
+    "pagination": "Pagination",
+    "previous_page": "Previous page",
+    "next_page": "Next page"
+  },
+  "sections": {
+    "cart": {
+      "cart_error": "There was an error while updating your cart. Please try again.",
+      "cart_quantity_error_html": "You can only add [quantity] of this item to your cart."
+    }
+  },
+  "templates": {
+    "contact": {
+      "form": {
+        "post_success": "Thanks for contacting us. We'll get back to you as soon as possible.",
+        "name": "Name",
+        "email": "Email",
+        "phone": "Phone number",
+        "comment": "Message",
+        "send": "Send"
+      }
+    },
+    "404": {
+      "title": "Page not found",
+      "subtext": "The page you are looking for does not exist."
     }
   },
   "products": {
@@ -50,7 +96,17 @@
       },
       "media": {
         "open_media": "Open media {{ index }} in modal"
-      }
+      },
+      "on_sale": "Sale",
+      "new": "New",
+      "bestseller": "Bestseller",
+      "choose_options": "Choose options",
+      "decrease_quantity": "Decrease quantity",
+      "increase_quantity": "Increase quantity",
+      "view_full_details": "View full details"
+    },
+    "wishlist": {
+      "add": "Add to wishlist"
     }
   },
   "cart": {
@@ -63,7 +119,13 @@
       "continue_shopping": "Continue shopping",
       "taxes_and_shipping_at_checkout": "Taxes and shipping calculated at checkout",
       "cart_error": "There was an error while updating your cart. Please try again.",
-      "cart_quantity_error_html": "You can only add [quantity] of this item to your cart."
+      "cart_quantity_error_html": "You can only add [quantity] of this item to your cart.",
+      "free_shipping_success": "You have free shipping!",
+      "free_shipping_remaining": "You are {{ amount }} away from free shipping.",
+      "decrease_quantity": "Decrease quantity",
+      "increase_quantity": "Increase quantity",
+      "remove": "Remove",
+      "taxes_note": "Taxes and shipping calculated at checkout"
     },
     "free_shipping": {
       "unlocked": "You have free shipping!",
@@ -96,13 +158,18 @@
     }
   },
   "customer": {
+    "log_out": "Log out",
     "login_page": {
       "title": "Login",
       "email": "Email",
       "password": "Password",
       "sign_in": "Sign in",
       "forgot_password": "Forgot your password?",
-      "create_account": "Create account"
+      "create_account": "Create account",
+      "submit": "Submit",
+      "cancel": "Cancel",
+      "guest_title": "Continue as a guest",
+      "guest_continue": "Continue"
     },
     "register": {
       "title": "Create account",
@@ -125,14 +192,63 @@
       "payment_status": "Payment status",
       "fulfillment_status": "Fulfillment status",
       "total": "Total",
-      "none": "You haven't placed any orders yet."
+      "none": "You haven't placed any orders yet.",
+      "order_number_link": "Order {{ number }}"
+    },
+    "order": {
+      "title": "Order {{ name }}",
+      "date_html": "Placed on {{ date }}",
+      "cancelled_html": "Order Cancelled on {{ date }}",
+      "cancelled_reason": "Reason: {{ reason }}",
+      "product": "Product",
+      "sku": "SKU",
+      "price": "Price",
+      "quantity": "Quantity",
+      "total": "Total",
+      "subtotal": "Subtotal",
+      "discount": "Discount",
+      "shipping": "Shipping",
+      "tax": "Tax",
+      "total_duties": "Total duties",
+      "billing_address": "Billing Address",
+      "payment_status": "Payment Status",
+      "shipping_address": "Shipping Address",
+      "fulfillment_status": "Fulfillment Status"
     },
     "addresses": {
       "title": "Addresses",
       "add_new": "Add a new address",
       "edit": "Edit",
       "delete": "Delete",
-      "delete_confirm": "Are you sure you wish to delete this address?"
+      "delete_confirm": "Are you sure you wish to delete this address?",
+      "first_name": "First name",
+      "last_name": "Last name",
+      "company": "Company",
+      "address1": "Address 1",
+      "address2": "Address 2",
+      "city": "City",
+      "country": "Country",
+      "province": "Province",
+      "zip": "Postal/Zip code",
+      "phone": "Phone",
+      "set_default": "Set as default address",
+      "add": "Add address",
+      "cancel": "Cancel",
+      "default": "Default",
+      "edit_address": "Edit address",
+      "update": "Update address"
+    },
+    "recover_password": {
+      "title": "Reset your password",
+      "subtext": "We will send you an email to reset your password.",
+      "success": "We've sent you an email with a link to update your password."
+    },
+    "reset_password": {
+      "title": "Reset account password",
+      "subtext": "Enter a new password for {{ email }}",
+      "password": "Password",
+      "password_confirm": "Confirm Password",
+      "submit": "Reset Password"
     }
   },
   "newsletter": {

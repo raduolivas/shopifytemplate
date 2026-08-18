@@ -76,6 +76,9 @@
                   {{ form | payment_button }}
                 {%- endif -%}
               </div>
+              <div class="product-trust-badges">
+                {% render 'trust-badges' %}
+              </div>
               <div class="sticky-add-to-cart">
                  <button type="submit" name="add" class="sticky-add-button" {% if product.selected_or_first_available_variant.available == false %}disabled{% endif %}>Add to cart</button>
               </div>
