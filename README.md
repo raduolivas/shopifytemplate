@@ -56,3 +56,4 @@ Select your store and the target theme environment.
 - **Hero Section**: Supports desktop/mobile images, video URLs, and overlay opacity.
 - **Cart**: Switch between Cart Drawer and Cart Page, configure free shipping threshold, and manage recommendations.
 - **Product Page**: Fully modular with blocks for title, price, description, variants, collapsible tabs, and related products.
+# shopifytemplate
